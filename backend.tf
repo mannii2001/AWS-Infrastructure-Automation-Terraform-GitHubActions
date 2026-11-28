@@ -1,20 +1,9 @@
 terraform {
-  required_version = ">=1.10.0"
-
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = ">= 6.0"
-    }
-  }
-}
-
-provider "aws" {
-  region = var.aws_region
-
-  default_tags {
-    tags = {
-      Environment = var.environment
-    }
+  backend "s3" {
+    bucket       = "terraform-backend-s3-dev2026"
+    key          = "project/terraform.tfstate"
+    region       = "ap-south-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
