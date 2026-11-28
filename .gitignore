@@ -1,0 +1,7 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tflock
+crash.log
+*.tfvars
+!terraform.tfvars.example
