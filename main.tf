@@ -31,3 +31,20 @@ output "ec2_instance_id" {
   description = "ID of the EC2 instance"
   value       = module.compute.instance_id
 }
+
+module "s3" {
+  source = "./modules/s3"
+
+  bucket_name   = var.bucket_name
+  force_destroy = var.bucket_force_destroy
+}
+
+output "s3_bucket_name" {
+  description = "Name of the created application S3 bucket"
+  value       = module.s3.bucket_name
+}
+
+output "s3_bucket_arn" {
+  description = "ARN of the created application S3 bucket"
+  value       = module.s3.bucket_arn
+}

@@ -50,3 +50,14 @@ variable "allowed_ssh_cidr" {
   description = "CIDR block allowed for SSH"
   type        = string
 }
+
+variable "bucket_name" {
+  description = "Globally unique S3 bucket name for application storage"
+  type        = string
+}
+
+variable "bucket_force_destroy" {
+  description = "Whether to force destroy non-empty S3 bucket"
+  type        = bool
+  default     = false
+}
