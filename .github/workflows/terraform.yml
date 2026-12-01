@@ -31,8 +31,10 @@ jobs:
           terraform_version: "1.10.5"
 
       - name: Create terraform.tfvars from Secret
-        run: echo "${{ secrets.TF_VARS }}" > terraform.tfvars
-
+        env:
+          TF_VARS_CONTENT: ${{ secrets.TF_VARS }}
+        run: printf '%s\n' "$TF_VARS_CONTENT" > terraform.tfvars
+        
       - name: 2. Terraform Format Check
         run: terraform fmt -check -recursive
 
