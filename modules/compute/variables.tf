@@ -34,3 +34,8 @@ variable "allowed_ssh_cidr" {
   type        = string
   default     = "0.0.0.0/0"
 }
+
+variable "iam_instance_profile" {
+  description = "Name of the IAM Instance Profile to attach to the EC2 instance"
+  type        = string
+}

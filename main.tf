@@ -14,12 +14,13 @@ output "vpc_id" {
 module "compute" {
   source = "./modules/compute"
 
-  instance_name = "${var.environment}-instance"
-  vpc_id        = module.vpc.vpc_id
-  subnet_id     = module.vpc.public_subnet_ids[0]
-  instance_type = var.instance_type
-  ami_id        = var.ami_id
-  key_name      = var.key_name
+  instance_name        = "${var.environment}-instance"
+  vpc_id               = module.vpc.vpc_id
+  subnet_id            = module.vpc.public_subnet_ids[0]
+  instance_type        = var.instance_type
+  ami_id               = var.ami_id
+  key_name             = var.key_name
+  iam_instance_profile = module.iam.instance_profile_name
 }
 
 output "ec2_public_ip" {
@@ -47,4 +48,16 @@ output "s3_bucket_name" {
 output "s3_bucket_arn" {
   description = "ARN of the created application S3 bucket"
   value       = module.s3.bucket_arn
+}
+
+module "iam" {
+  source = "./modules/iam"
+
+  role_name_prefix = "${var.vpc_name}-${var.environment}"
+  s3_bucket_arn    = module.s3.bucket_arn
+}
+
+output "ec2_iam_role_arn" {
+  description = "IAM Role ARN attached to EC2"
+  value       = module.iam.iam_role_arn
 }
