@@ -61,3 +61,5 @@ output "ec2_iam_role_arn" {
   description = "IAM Role ARN attached to EC2"
   value       = module.iam.iam_role_arn
 }
+
+# Adding a command to test the github action workflow.
